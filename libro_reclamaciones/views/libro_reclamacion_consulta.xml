@@ -1,0 +1,100 @@
+<odoo>
+    <data noupdate="0">
+        <template id="template_reclamo_consulta" name="Reclamo consulta">
+            <t t-call="website.layout">
+                <div class="oe_structure">
+                    <div class="container mt-5">
+                        <h1 class="mb-4 text-center">Consulta de Reclamo</h1>
+                        <p class="text-center">Por favor, ingresa el código del reclamo y tu número de documento para consultar el estado.</p>
+                        <form action="/libro_reclamaciones/consulta/reclamo" method="post" class="my-4">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="form-group mb-3">
+                                <label for="codigo">Código del Reclamo</label>
+                                <input type="text" name="codigo" id="codigo" class="form-control" required="required"/>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="documento">Número de Documento</label>
+                                <input type="text" name="documento" id="documento" class="form-control" required="required"/>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">Consultar</button>
+                            </div>
+                        </form>
+
+                        <t t-if="reclamo">
+                            <div class="card my-5">
+                                <div class="card-body">
+                                    <h2 class="card-title text-center mb-4">Detalle del Reclamo</h2>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Código:</strong> <span t-field="reclamo.name"/>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Estado:</strong>
+                                            <t t-if="reclamo.estado == 'pendiente'">
+                                                <span class="badge" t-att-class="state_class">Pendiente</span>
+                                            </t>
+                                            <t t-elif="reclamo.estado == 'en_revision'">
+                                                <span class="badge" t-att-class="state_class">En revisión</span>
+                                            </t>
+                                            <t t-elif="reclamo.estado == 'atendido'">
+                                                <span class="badge" t-att-class="state_class">Atendido</span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="badge" t-att-class="state_class">Cancelado</span>
+                                            </t>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Fecha de registro:</strong> <span t-field="reclamo.fecha"/>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Nombre del Cliente:</strong> <span t-field="reclamo.nombre_cliente"/>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Número de Documento:</strong> <span t-field="reclamo.numero_documento"/>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <strong>Tipo de Reclamo:</strong> <span t-field="reclamo.tipo"/>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <strong>Descripción:</strong> <p t-field="reclamo.descripcion"/>
+                                        </div>
+                                        <div class="col-12 mb-3">
+                                            <strong>Pedido del Consumidor:</strong> <p t-field="reclamo.pedido_consumidor"/>
+                                        </div>
+                                    </div>
+                                    <t t-if="reclamo.estado in ['atendido', 'cancelado', 'en_revision']">
+                                        <hr/>
+                                        <div class="mt-4">
+                                            <h3>Respuesta del Personal</h3>
+                                            <t t-if="reclamo.estado == 'atendido'">
+                                                <div class="alert alert-success">
+                                                    <p t-field="reclamo.respuesta"/>
+                                                </div>
+                                            </t>
+                                            <t t-elif="reclamo.estado == 'en_revision'">
+                                                <div class="alert alert-secondary">
+                                                    <p>Tu reclamo esta siendo revisado por nuestro personal.</p>
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="alert alert-danger">
+                                                    <p t-field="reclamo.respuesta"/>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-if="error">
+                            <div class="alert alert-danger mt-4 text-center">
+                                <t t-esc="error"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

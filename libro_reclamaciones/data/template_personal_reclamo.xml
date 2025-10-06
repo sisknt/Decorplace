@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="template_personal_reclamo" model="mail.template">
+            <field name="name">Reclamo - Notificación al personal (Nuevo)</field>
+            <field name="model_id" ref="libro_reclamaciones.model_libro_reclamacion"/>
+            <field name="subject">Nuevo Reclamo registrado: {{object.name}} ({{object.tipo}})</field>
+            <field name="email_from">"DecorPlace" &lt;notificaciones@decorplace.pe&gt;</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <table style="width:100%; max-width:600px; margin:0 auto; font-family: 'Inter', sans-serif; border-collapse: collapse;">
+                    <!-- Encabezado -->
+                    <tr>
+                        <td style="background-color:#dc3545; padding:20px; text-align:center;">
+                            <h1 style="color:#fff; margin:0; font-size:24px;">¡Alerta! Nuevo Reclamo Registrado</h1>
+                        </td>
+                    </tr>
+                    <!-- Contenido Principal -->
+                    <tr>
+                        <td style="background-color:#fff; padding:30px;">
+                            <div style="background-color:#fff3cd; border-left:4px solid #ffc107; padding:15px; margin-bottom:20px;">
+                                <p style="font-size:18px; color:#856404; font-weight:bold; margin:0;">
+                                    <strong>Código:</strong> <t t-out="object.name"/>
+                                </p>
+                                <p style="font-size:16px; color:#856404; margin:5px 0 0;">
+                                    <strong>Tipo:</strong> <t t-out="object.tipo.upper()"/>
+                                </p>
+                            </div>
+                            
+                            <h3 style="color:#333; margin-top:0;">Detalles del Cliente</h3>
+                            <ul style="list-style-type:none; padding:0; margin:0;">
+                                <li style="margin-bottom:10px;"><strong>Nombre:</strong> <t t-out="object.nombre_cliente"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Documento:</strong> <t t-out="object.tipo_documento.upper()"/> - <t t-out="object.numero_documento"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Teléfono:</strong> <t t-out="object.telefono or ''"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Email:</strong> <t t-out="object.email or ''"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Dirección:</strong> <t t-out="object.direccion or ''"/> , <t t-out="object.distrito or ''"/>, <t t-out="object.provincia or ''"/> </li>
+                            </ul>
+                            <h3 style="color:#333; margin-top:25px;">Detalles del Reclamo</h3>
+                            <ul style="list-style-type:none; padding:0; margin:0;">
+                                <li style="margin-bottom:10px;"><strong>Fecha de Registro:</strong> <t t-out="object.fecha"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Número de Comprobante:</strong> <t t-out="object.numero_pedido"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Monto Reclamado:</strong> <t t-out="'%.2f' % object.monto_reclamado"/> </li>
+                                <li style="margin-bottom:10px;"><strong>Descripción:</strong><br/><span style="background-color:#f1f1f1; display:block; padding:10px; border-radius:4px;"> <t t-out="object.descripcion"/> </span></li>
+                                <li style="margin-bottom:10px;"><strong>Pedido del Consumidor:</strong><br/><span style="background-color:#f1f1f1; display:block; padding:10px; border-radius:4px;"> <t t-out="object.pedido_consumidor"/> </span></li>
+                            </ul>
+                            
+                            <!-- Enlace al Reclamo -->
+                            <div style="text-align:center; margin-top:30px;">
+                                <a t-attf-href="/web#id={{object.id}}&amp;model=libro.reclamacion&amp;view_type=form"
+                                   style="display:inline-block; padding:12px 24px; background-color:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-weight:bold;">
+                                    Ver Registro Completo
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Pie de página -->
+                    <tr>
+                        <td style="background-color:#f1f1f1; padding:20px; text-align:center; font-size:12px; color:#777;">
+                            <p style="margin:0;">Notificación automática de nuevo reclamo. Por favor, atienda este caso lo antes posible.</p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+        <record id="template_personal_respuesta" model="mail.template">
+            <field name="name">Reclamo - Notificación al personal (Respuesta)</field>
+            <field name="model_id" ref="libro_reclamaciones.model_libro_reclamacion"/>
+            <field name="subject">Nuevo Reclamo registrado: {{object.name}} ({{object.tipo}})</field>
+            <field name="email_from">"DecorPlace" &lt;notificaciones@decorplace.pe&gt;</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <table style="width:100%; max-width:600px; margin:0 auto; font-family: 'Inter', sans-serif; border-collapse: collapse;">
+                    <tr>
+                        <td style="background-color:#28a745; padding:20px; text-align:center;">
+                            <h1 style="color:#fff; margin:0; font-size:24px;">Reclamo Atendido y Cerrado</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#fff; padding:30px;">
+                            <p style="font-size:16px; color:#333; line-height:1.6;">
+                                Se ha cerrado el reclamo con código <strong><t t-out="object.name"/></strong>.
+                                El estado final es: <strong><t t-out="object.estado.upper()"/></strong>.
+                            </p>
+                            <div style="background-color:#f1f1f1; padding:15px; border-radius:8px; margin-top:20px;">
+                                <p style="font-size:16px; color:#555; margin:0;">
+                                    <strong>Respuesta registrada:</strong>
+                                    <br/><t t-out="object.respuesta"/>
+                                </p>
+                            </div>
+                            <div style="text-align:center; margin-top:30px;">
+                                <a t-attf-href="/web#id={{object.id}}&amp;model=libro.reclamacion&amp;view_type=form"
+                                   style="display:inline-block; padding:12px 24px; background-color:#007bff; color:#fff; text-decoration:none; border-radius:4px; font-weight:bold;">
+                                    Ver Registro Completo
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#f1f1f1; padding:20px; text-align:center; font-size:12px; color:#777;">
+                            <p style="margin:0;">Notificación automática de estado de reclamo.</p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+    </data>
+</odoo>

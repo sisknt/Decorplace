@@ -1,0 +1,65 @@
+<odoo>
+    <record id="view_ubigeo_tree" model="ir.ui.view">
+        <field name="name">ubigeo.peru.tree</field>
+        <field name="model">ubigeo.peru</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="codigo_inei"/>
+                <field name="ubigeo"/>
+                <field name="departamento"/>
+                <field name="provincia"/>
+                <field name="distrito"/>
+                <field name="centro_poblado"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ubigeo_form" model="ir.ui.view">
+        <field name="name">ubigeo.peru.form</field>
+        <field name="model">ubigeo.peru</field>
+        <field name="arch" type="xml">
+            <form string="Ubigeo Perú" class="oe_form_stylized">
+                <sheet>
+                    <notebook>
+                        <!-- Sección principal -->
+                        <page string="Información General">
+                            <group>
+                                <group>
+                                    <field name="codigo_inei"/>
+                                    <field name="ubigeo"/>
+                                </group>
+                                <group>
+                                    <field name="departamento"/>
+                                    <field name="provincia"/>
+                                </group>
+                                <group>
+                                    <field name="distrito"/>
+                                    <field name="centro_poblado"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Información adicional -->
+                        <page string="Información Adicional">
+                            <group>
+                                <group>
+                                    <field name="origen"/>
+                                </group>
+                                <group>
+                                    <field name="observaciones" colspan="2"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ubigeo_peru" model="ir.actions.act_window">
+        <field name="name">Ubigeo Perú</field>
+        <field name="res_model">ubigeo.peru</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

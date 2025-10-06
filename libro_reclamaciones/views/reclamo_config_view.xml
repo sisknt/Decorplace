@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <record id="reclamacion_config_form_view" model="ir.ui.view">
+            <field name="name">reclamacion.config.form</field>
+            <field name="model">reclamacion.config</field>
+            <field name="arch" type="xml">
+                <form string="Configuración de Reclamos">
+                    <sheet>
+                        <group>
+                            <field name="name" invisible="1"/>
+                            <!-- Tags de usuarios -->
+                            <field name="recipient_ids" widget="many2many_tags"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="reclamacion_config_tree_view" model="ir.ui.view">
+            <field name="name">reclamacion.config.tree</field>
+            <field name="model">reclamacion.config</field>
+            <field name="arch" type="xml">
+                <tree string="Configuración de Reclamos">
+                    <field name="name"/>
+                    <field name="recipient_ids"/>
+                </tree>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

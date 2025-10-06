@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_reclamo_template" name="Reporte A4 legal del reclamo">
+            <t t-call="report.html_container">
+                <div class="page">
+                    <style></style>
+                    <p>Fecha: <span></span></p>
+                    <p>Código: <span>[Nº 000000001-202X]</span></p>
+                    <p>Razón Social: <span>DECOR COM S.A.C.</span></p>
+                    <p>Dirección: <span>CAR.CUSCO-IZCUCHACA KM. 15 FND. LAS FUENTES (COSTADO DE LA EMPRESA FERREYROS) CUSCO - ANTA - CACHIMAYO</span></p>
+                    <!-- Datos del consumidor reclamante-->
+                    <p>Nombre: <span>[Nombre]</span></p>
+                    <p>Dirección: <span>[Domicilio]</span></p>
+                    <p>DNI/CE: <span>[dni || ce]</span></p>
+                    <p>Número móvil: <span>[]</span></p>
+                    <p>Correo electrónico: <span>[email</span></p>
+                    <p>Fecha: <span></span></p>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

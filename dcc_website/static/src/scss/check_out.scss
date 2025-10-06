@@ -1,0 +1,52 @@
+/* Oculta los campos de código postal */
+:root {
+    --bs-primary-text-emphasis: #052c65;
+    --bs-primary-bg-subtle: #cfe2ff;
+    --bs-primary-border-subtle: #9ec5fe;
+}
+.div_zip {
+    visibility: hidden;
+    transform: scale(0);
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    input {
+        width: 0px;
+        height: 0px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: scale(0);
+    }
+}
+.div_state {
+    visibility: hidden;
+    transform: scale(0);
+    width: 0px;
+    height: 0px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    select {
+        width: 0px;
+        height: 0px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: scale(0);
+    }
+}
+.doc-disabled {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+    pointer-events: none; /* bloquea interacción aunque no esté disabled */
+}
+.alert-bootstrap-primary {
+    color: var(--bs-primary-text-emphasis);
+    background: var(--bs-primary-bg-subtle);
+    border: 1px solid var(--bs-primary-border-subtle);
+}

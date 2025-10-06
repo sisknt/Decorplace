@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record id="seq_libro_reclamacion" model="ir.sequence">
+            <field name="name">Código Libro Reclamación</field>
+            <field name="code">libro.reclamacion</field>
+            <field name="prefix">LR-</field>
+            <field name="padding">6</field>
+        </record>
+    </data>
+</odoo>

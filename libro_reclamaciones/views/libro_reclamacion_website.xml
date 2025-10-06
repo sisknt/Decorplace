@@ -1,0 +1,167 @@
+<odoo>
+    <data>
+        <template id="template_formulario" name="Formulario Libro de Reclamaciones">
+            <t t-call="website.layout">
+                <section class="container my-5">
+                    <h2 class="text-center mb-4">Libro de Reclamaciones</h2>
+                    <div class="row py-lg-5 mb-4">
+                        <div class="mx-auto">
+                            <p class="text-body-secondary">
+                                Decor Place, administrado por <strong>DECOR COM S.A.C.</strong> (RUC <strong>20606153369</strong>), con domicilio fiscal en <strong>Carretera Cusco - Izcuchaca Km. 15, Fundo Las Fuentes (costado de la empresa Ferreyros), Cachimayo - Anta -
+                                Cusco</strong>, informa a sus clientes que los datos personales proporcionados en el presente formulario serán incorporados y conservados en nuestra base de datos únicamente por el tiempo necesario para gestionar y dar respuesta a
+                                su reclamo o queja, dentro de un plazo máximo de <strong>15 días calendario</strong>, conforme a la normativa vigente sobre protección de datos personales.
+                            </p>
+                        </div>
+                    </div>
+                    <form action="/libro_reclamaciones/enviar" method="post" class="row g-3" name="libro_reclamaciones_form">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Nombres y Apellidos</label>
+                            <input type="text" name="nombre_cliente" class="form-control" required="required"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Tipo Documento</label>
+                            <select name="tipo_documento" class="form-select" required="required">
+                                <option value="dni">DNI</option>
+                                <option value="ce">CE</option>
+                                <option value="pasaporte">Pasaporte</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Número Documento</label>
+                            <input type="text" name="numero_documento" class="form-control" required="required"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Número móvil</label>
+                            <input type="text" name="telefono" class="form-control"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Correo Electrónico</label>
+                            <input type="email" name="email" class="form-control"/>
+                        </div>
+                        <!-- Departamento -->
+                        <div class="col-md-4">
+                            <label for="departamento" class="form-label">Departamento</label>
+                            <select name="departamento" id="departamento" class="form-control" required="required">
+                                <option value="">Seleccione un departamento</option>
+                            </select>
+                        </div>
+                        <!-- Provincia -->
+                        <div class="col-md-4">
+                            <label for="provincia" class="form-label">Provincia</label>
+                            <select name="provincia" id="provincia" class="form-control" required="required">
+                                <option value="">Seleccione una provincia</option>
+                            </select>
+                        </div>
+                        <!-- Distrito -->
+                        <input type="hidden" id="distrito_enviar" name="distrito_enviar" />
+                        <div class="col-md-4">
+                            <label for="distrito" class="form-label">Distrito</label>
+                            <select name="distrito" id="distrito" class="form-control" required="required">
+                                <option value="">Seleccione un distrito</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Dirección</label>
+                            <input type="text" name="direccion" class="form-control"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Referencia</label>
+                            <input type="text" name="referencia" class="form-control"/>
+                        </div>
+                        <div class="col-12">
+                            <hr/>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <span class="text-body-primary">Por favor, selecciona el tipo de incidencia que deseas registrar:</span>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6 form-check">
+                                <div class="">
+                                    <input class="form-check-input" type="radio" value="queja" name="tipo" id="tipo_queja" required="required" checked="checked"/>
+                                    <label class="form-check-label" for="tipo_queja">Queja</label>
+                                </div>
+                                <small class="text-body-secondary">Se presenta cuando el consumidor no está conforme con el producto o servicio recibido (por ejemplo, si llegó defectuoso o no fue entregado).</small>
+                            </div>
+                            <div class="col-6 form-check">
+                                <div class="">
+                                    <input class="form-check-input" type="radio" name="tipo" value="reclamo" id="tipo_reclamo" required="required"/>
+                                    <label class="form-check-label" for="tipo_reclamo">Reclamo</label>
+                                </div>
+                                <small class="text-body-secondary">Se presenta cuando el consumidor está insatisfecho con la atención o el trato recibido (por ejemplo, mal servicio o demora en la respuesta).</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 view_reclamo">
+                            <label class="form-label">Fecha Compra</label>
+                            <input type="date" name="fecha_compra" class="form-control" id="fecha_compra" />
+                        </div>
+                        <div class="col-md-4 view_reclamo">
+                            <label class="form-label">N° Pedido</label>
+                            <input type="text" name="numero_pedido" class="form-control" required="False" />
+                        </div>
+                        <div class="col-md-4 view_reclamo">
+                            <label class="form-label">Monto del Pedido reclamado</label>
+                            <input type="number" step="0.01" name="monto_reclamado" class="form-control" required="false"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Descripción</label>
+                            <textarea name="descripcion" class="form-control" rows="3" required="required"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Pedido del Consumidor</label>
+                            <textarea name="pedido_consumidor" class="form-control" rows="3" required="required"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <hr/>
+                        </div>
+                        <div class="col-12">
+                            <p class="text-secondary">
+                                <small class="d-block">
+                                    Al enviar su reclamo, usted otorga su consentimiento para que sus datos personales sean procesados 
+                                    con el único fin de gestionar su caso. Este tratamiento se realiza de acuerdo con la Ley N° 29733 y nuestras
+                                    <a href="/politica-de-privacidad" target="_blank" class="fw-bold" style="color:#575757;">Política de privacidad</a>
+                                    , garantizando la máxima confidencialidad. Para conocer todos los detalles sobre el uso de su información, puede consultar nuestros 
+                                    <a href="/terminos-y-condiciones" target="_blank" class="fw-bold" style="color:#575757;">Términos y condiciones</a>
+                                </small>
+                            </p>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input disabled" disabled="disabled" id="tratamiento" name="tratamiento" required="required" />
+                                <label class="form-check-label" for="save-info">He leído y acepto el tratamiento de mis datos personales según lo descrito.</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <hr/>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-primary px-4 disabled" disabled="disabled" id="BtnEnviarReclamo">Enviar Reclamo</button>
+                        </div>
+                    </form>
+                </section>
+            </t>
+        </template>
+
+        <template id="template_gracias_libro_reclamaciones" name="agradecimiento_libro_reclamaciones">
+            <t t-call="website.layout">
+                <section class="container text-center my-5">
+                    <h2>Hemos registrado sus datos, <t t-esc="nombre_cliente"/></h2>
+                    <p>
+                        Su solicitud tiene el número de referencia
+                        <strong># <t t-esc="name"/>.</strong>
+                    </p>
+                    <p>Detalles de su reclamo:</p>
+                    <ul class="list-unstyled">
+                        <li><strong>Tipo de registro:</strong> <t t-esc="tipo"/></li>
+                        <li><strong>Número de Documento:</strong> <t t-esc="numero_documento"/></li>
+                    </ul>
+                    <p>
+                        Su reclamo será atendido en un plazo máximo de 15 días hábiles.
+                        Recibirá una notificación por correo electrónico con los detalles.
+                    </p>
+                    <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+                </section>
+            </t>
+        </template>
+    </data>
+</odoo>

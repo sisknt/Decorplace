@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_ubigeo_search" model="ir.ui.view">
+        <field name="name">ubigeo.peru.search</field>
+        <field name="model">ubigeo.peru</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- Búsqueda por texto -->
+                <field name="departamento" string="Departamento"/>
+                <field name="provincia" string="Provincia"/>
+                <field name="distrito" string="Distrito"/>
+                <field name="centro_poblado" string="Centro poblado"/>
+                <field name="ubigeo" string="Ubigeo"/>
+
+                <!-- Filtros rápidos -->
+                <filter name="filter_departamento" string="Departamento" domain="[]" context="{'group_by':'departamento'}"/>
+                <filter name="filter_provincia" string="Provincia" domain="[]" context="{'group_by':'provincia'}"/>
+                <filter name="filter_distrito" string="Distrito" domain="[]" context="{'group_by':'distrito'}"/>
+                <filter name="filter_origen" string="Origen" domain="[]" context="{'group_by':'origen'}"/>
+
+                <!-- Búsqueda avanzada -->
+                <group expand="0" string="Más Filtros">
+                    <filter name="inei" string="Solo INEI" domain="[('origen','=','inei')]"/>
+                    <filter name="custom" string="Personalizados" domain="[('origen','=','custom')]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

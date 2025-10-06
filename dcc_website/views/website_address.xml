@@ -1,0 +1,166 @@
+<odoo>
+    <data>
+        <template id="website_sale_address_custom" inherit_id="website_sale.address" name="Extensión Dirección - Campos Personalizados">
+            <xpath expr="//div[contains(@t-attf-class, 'div_name')]" position="replace">
+                <t t-if="website._display_partner_b2b_fields()">
+                    <t t-if="(mode == ('new', 'billing') and is_public_order or mode == ('edit', 'billing') and partner_id == website_sale_order.partner_id.id) and (can_edit_vat or 'vat' in checkout and checkout['vat'])">
+                        <div t-attf-class="#{error.get('name') and 'o_has_error'} div_name col-lg-12 mb-2">
+                            <label class="col-form-label" for="name">Nombres completos o Razón social</label>
+                            <input id="name" type="text" name="name" t-attf-class="form-control #{error.get('name') and 'is-invalid' or ''}" t-att-value="'name' in checkout and checkout['name']"/>
+                        </div>
+                    </t>
+                </t>
+            </xpath>
+
+            <xpath expr="//input[@name='company_name']/ancestor::div[1]" position="replace">
+                <div class="d-none"></div>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_vat')]" position="replace">
+                <div class="d-none"></div>
+            </xpath>
+            <!-- <xpath expr="//div[contains(@t-attf-class, 'div_name')]" position="before">
+                <t t-set="peru" t-value="request.env['res.country'].sudo().search([('code','=','PE')], limit=1)" />
+                <t t-set="dni_type" t-value="request.env['l10n_latam.identification.type'].sudo().search([('country_id','=',peru.id),('name','ilike','DNI')], limit=1)" />
+                <t t-set="ruc_type" t-value="request.env['l10n_latam.identification.type'].sudo().search([('country_id','=',peru.id),('name','ilike','RUC')], limit=1)" />
+                <div t-attf-class="#{error.get('l10n_latam_identification_type_id') and 'o_has_error'} col-lg-6 mb-2" id="div_document_type">
+                    <label class="col-form-label" for="l10n_latam_identification_type_id">Tipo de documento</label>
+                    <select id="l10n_latam_identification_type_id" name="l10n_latam_identification_type_id"
+                            t-attf-class="doc-disabled form-select #{error.get('l10n_latam_identification_type_id') and 'is-invalid' or ''}">
+                        <option disabled="disabled" selected="selected" value="">Selecciona...</option>
+                        <option t-att-value="dni_type.id"
+                                t-att-selected="'l10n_latam_identification_type_id' in checkout and checkout['l10n_latam_identification_type_id'] and int(checkout['l10n_latam_identification_type_id']) == dni_type.id">DNI</option>
+                        <option t-att-value="ruc_type.id"
+                                t-att-selected="'l10n_latam_identification_type_id' in checkout and checkout['l10n_latam_identification_type_id'] and int(checkout['l10n_latam_identification_type_id']) == ruc_type.id">RUC</option>
+                    </select>
+                </div>
+                <div class="col-lg-6 mb-2" id="div_document_number">
+                    <label class="col-form-label" for="vat">Número de documento</label>
+                    <input type="text" id="vat" name="vat" class="form-control" placeholder=""
+                        t-attf-class="doc-disabled form-control #{error.get('vat') and 'is-invalid' or ''}"
+                        t-att-value="'vat' in checkout and checkout['vat']"/>
+                    <small class="form-text text-muted" id="vat_hint">Ingresa tu DNI (8 dígitos) o RUC (11 dígitos)</small>
+                </div>
+            </xpath> -->
+            <xpath expr="//div[contains(@t-attf-class, 'div_name')]" position="before">
+                <t t-if="website._display_partner_b2b_fields()">
+                    <t t-set="vat_warning" t-value="'vat' in checkout and checkout['vat'] and not can_edit_vat"/>
+                    <t t-if="(mode == ('new', 'billing') and is_public_order or mode == ('edit', 'billing') and partner_id == website_sale_order.partner_id.id) and (can_edit_vat or 'vat' in checkout and checkout['vat'])">
+                    <t t-set="peru" t-value="request.env['res.country'].sudo().search([('code','=','PE')], limit=1)" />
+                    <t t-set="dni_type" t-value="request.env['l10n_latam.identification.type'].sudo().search([('country_id','=',peru.id),('name','ilike','DNI')], limit=1)" />
+                    <t t-set="ruc_type" t-value="request.env['l10n_latam.identification.type'].sudo().search([('country_id','=',peru.id),('name','ilike','RUC')], limit=1)" />
+                        <div t-attf-class="#{error.get('company_name') and 'o_has_error'} col-lg-6 mb-2" id="div_document_type">
+                            <label class="col-form-label fw-normal label-optional" for="l10n_latam_identification_type_id">Tipo de documento</label>
+                            <select id="l10n_latam_identification_type_id" name="l10n_latam_identification_type_id" t-attf-class="doc-disabled form-select #{error.get('l10n_latam_identification_type_id') and 'is-invalid' or ''}">
+                                <option disabled="disabled" selected="selected" value="">Selecciona...</option>
+                                <option t-att-value="dni_type.id"
+                                        t-att-selected="'l10n_latam_identification_type_id' in checkout and checkout['l10n_latam_identification_type_id'] and int(checkout['l10n_latam_identification_type_id']) == dni_type.id">DNI</option>
+                                <option t-att-value="ruc_type.id"
+                                        t-att-selected="'l10n_latam_identification_type_id' in checkout and checkout['l10n_latam_identification_type_id'] and int(checkout['l10n_latam_identification_type_id']) == ruc_type.id">RUC</option>
+                            </select>
+                            <small t-if="vat_warning" class="form-text text-muted d-block d-lg-none">Changing company name is not allowed once document(s) have been issued for your account. Please contact us directly for this operation.</small>
+                        </div>
+
+                        <div t-attf-class="#{error.get('vat') and 'o_has_error'} div_vat col-lg-6 mb-2" id="div_document_number">
+                            <label class="col-form-label fw-normal label-optional" for="vat">Número de documento</label>
+                            <input type="text" id="vat" name="vat" t-attf-class="doc-disabled form-control #{error.get('vat') and 'is-invalid' or ''}" t-att-value="'vat' in checkout and checkout['vat']" t-att-readonly="'1' if vat_warning else None"/>
+                            <small t-if="vat_warning" class="form-text text-muted d-block d-lg-none">Changing VAT number is not allowed once document(s) have been issued for your account. Please contact us directly for this operation.</small>
+                            <small class="form-text text-muted" id="vat_hint">Ingresa tu DNI (8 dígitos) o RUC (11 dígitos)</small>
+                        </div>
+                    </t>
+                </t>
+            </xpath>
+            <xpath expr="//label[@for='street2']" position="replace">
+                <label class="col-form-label" for="street2">Referencia</label>
+            </xpath>
+            <xpath expr="//label[@for='email']" position="replace">
+                <label t-attf-class="col-form-label #{mode[1] == 'shipping' and 'label-optional' or ''}" for="email">Correo electrónico</label>
+            </xpath>
+            <xpath expr="//div[@id='div_phone']" position="replace">
+                <div t-attf-class="#{error.get('phone') and 'o_has_error'} col-lg-6 mb-2" id="div_phone">
+                    <label class="col-form-label" for="phone">Número móvil o celular</label>
+                    <div class="input-group">
+                        <span class="input-group-text" id="basic-addon-phone">
+                            <img src="https://dev.ceramicaskantu.com/web/image/37918" alt="" width="16"/>
+                            <span class="ms-2">+51</span>
+                        </span>
+                        <input type="tel" name="phone" maxlength="9" id="phone" inputmode="numeric"
+                        t-attf-class="doc-disabled form-control #{error.get('phone') and 'is-invalid' or ''}" t-att-value="'phone' in checkout and checkout['phone']"/>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@id='div_phone']" position="after">
+                <!-- Departamento -->
+                <div id="div_departamento" class="col-md-4 mb-2">
+                    <label for="departamento" class="form-label">Departamento</label>
+                    <select name="departamento" id="departamento" class="form-control" disabled="disabled">
+                        <option value="">Seleccione un departamento</option>
+                    </select>
+                </div>
+                <!-- Provincia -->
+                <div id="div_provincia" class="col-md-4 mb-2">
+                    <label for="city" class="form-label">Provincia</label>
+                    <select name="city" id="provincia" class="form-control" disabled="disabled">
+                        <option value="">Seleccione una provincia</option>
+                    </select>
+                </div>
+                <!-- Distrito -->
+                <div id="div_distrito" class="col-md-4 mb-2">
+                    <label for="distrito" class="form-label">Distrito</label>
+                    <select name="distrito" id="distrito" class="form-control" disabled="disabled">
+                        <option value="">Seleccione un distrito</option>
+                    </select>
+                </div>
+            </xpath>
+            <xpath expr="//select[@id='country_id']" position="replace">
+                <t t-set="peru" t-value="request.env['res.country'].sudo().search([('code','=','PE')], limit=1)" />
+                <div class="div_country col-lg-6 mb-2">
+                    <input type="text" class="form-control" t-att-value="peru.name" readonly="readonly"/>
+                    <input type="hidden" name="country_id" t-att-value="peru.id"/>
+                    <input type="hidden" name="country_code" value="PE"/>
+                    <small class="text-muted d-block mt-1">Ventas solo en Perú.</small>
+                </div>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_street')]" position="replace">
+                <div t-attf-class="#{error.get('street') and 'o_has_error'} div_street col-lg-12 mb-2">
+                    <label class="col-form-label" for="street">Dirección</label>
+                    <input type="text" name="street" placeholder="Mz. B Lt. 12, Urb. Las Gardenias"
+                        t-attf-class="form-control #{error.get('street') and 'is-invalid' or ''}" t-att-value="'street' in checkout and checkout['street']"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//div[contains(@t-attf-class, 'div_zip')]/label" position="replace">
+                <label class="d-none"/>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_zip')]//input[@name='zip']" position="attributes">
+                <attribute name="type">hidden</attribute>
+            </xpath>
+            <xpath expr="//label[@for='zip']" position="attributes">
+                <attribute name="t-att-hidden">country_id != 'US'</attribute>
+            </xpath>
+            <xpath expr="//input[@name='zip']" position="attributes">
+                <attribute name="t-att-hidden">country_id != 'US'</attribute>
+            </xpath>
+            
+            <xpath expr="//div[contains(@t-attf-class, 'div_city')]" position="replace">
+                <div class="d-none"></div>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_state')]/label" position="replace">
+                <label class="d-none"/>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_state')]//select[@name='state_id']" position="attributes">
+                <attribute name="type">hidden</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//div[contains(@t-attf-class, 'div_state')]" position="before">
+                <div class="col-lg-12">
+                    <div class="alert alert-bootstrap-primary mb-3" role="alert">
+                        <strong>Envío habilitado:</strong> tu pedido será enviado a la <b>misma dirección de facturación</b>.  
+                        Si deseas usar una dirección diferente para la entrega, puedes cambiarla a continuación.
+                    </div>
+                </div>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

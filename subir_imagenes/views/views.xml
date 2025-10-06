@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="subir_imagenes.list">
+      <field name="name">subir_imagenes list</field>
+      <field name="model">subir_imagenes.subir_imagenes</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="subir_imagenes.action_window">
+      <field name="name">subir_imagenes window</field>
+      <field name="res_model">subir_imagenes.subir_imagenes</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="subir_imagenes.action_server">
+      <field name="name">subir_imagenes server</field>
+      <field name="model_id" ref="model_subir_imagenes_subir_imagenes"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="subir_imagenes" id="subir_imagenes.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="subir_imagenes.menu_1" parent="subir_imagenes.menu_root"/>
+    <menuitem name="Menu 2" id="subir_imagenes.menu_2" parent="subir_imagenes.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="subir_imagenes.menu_1_list" parent="subir_imagenes.menu_1"
+              action="subir_imagenes.action_window"/>
+    <menuitem name="Server to list" id="subir_imagenes" parent="subir_imagenes.menu_2"
+              action="subir_imagenes.action_server"/>
+-->
+  </data>
+</odoo>

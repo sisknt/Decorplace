@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="template_cliente_reclamo" model="mail.template">
+            <field name="name">Reclamo - Notificación al cliente</field>
+            <field name="model_id" ref="libro_reclamaciones.model_libro_reclamacion"/>
+            <field name="subject">DecorPlace - Reclamo: {{object.name}}</field>
+            <field name="email_to"> {{object.email}} </field>
+            <field name="email_from">"Decor Place" &lt;notificaciones@decorplace.pe&gt;</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <table style="width:100%; max-width:600px; margin:0 auto; font-family: 'Inter', sans-serif; border-collapse: collapse;">
+                    <!-- Encabezado -->
+                    <tr>
+                        <td style="background-color:#1976d2; padding:20px; text-align:center;">
+                            <h1 style="color:#fff; margin:0; font-size:24px;">Recibimos tu Reclamo</h1>
+                        </td>
+                    </tr>
+                    <!-- Contenido Principal -->
+                    <tr>
+                        <td style="background-color:#f8f9fa; padding:40px;">
+                            <p style="font-size:16px; color:#333; line-height:1.6;">
+                                ¡Hola, <strong> <t t-out="object.nombre_cliente"/> </strong>!
+                            </p>
+                            <p style="font-size:16px; color:#333; line-height:1.6;">
+                                Hemos recibido tu <strong> <t t-out="object.tipo"/> </strong> y lo hemos registrado.
+                            </p>
+                            <div style="background-color:#e9ecef; padding:15px; border-radius:8px; margin-top:20px;">
+                                <p style="font-size:16px; color:#555; margin:0;">
+                                    <strong>Tu código de registro es:</strong>
+                                    <span style="font-size:18px; font-weight:bold; color:#1976d2; margin-left:10px;"> <t t-out="object.name"/> </span>
+                                </p>
+                                <p style="font-size:14px; color:#777; margin:10px 0 0;">
+                                    Un miembro de nuestro equipo lo revisará en breve.
+                                </p>
+                            </div>
+                            <p style="font-size:14px; color:#777; margin:10px 0 0;">
+                                Puedes consultar el estado de tu reclamo en el siguiente enlace.
+                            </p>
+                            <div style="text-align:center; margin-top:30px;">
+                                <a t-attf-href="/libro_reclamaciones/consulta"
+                                    style="display:inline-block; padding:12px 24px; background-color:#28a745; color:#fff; text-decoration:none; border-radius:4px; font-weight:bold;">
+                                    Consultar estado
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Pie de página -->
+                    <tr>
+                        <td style="background-color:#f1f1f1; padding:20px; text-align:center; font-size:12px; color:#777;">
+                            <p style="margin:0;">Este es un mensaje automático. Por favor, no respondas a este correo.</p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+        <record id="template_cliente_respuesta" model="mail.template">
+            <field name="name">Reclamo - Respuesta al cliente</field>
+            <field name="model_id" ref="libro_reclamaciones.model_libro_reclamacion"/>
+            <field name="subject">DecorPlace - Reclamo: {{object.name}}</field>
+            <field name="email_to">{{object.email}}</field>
+            <field name="email_from">"Decor Place" &lt;notificaciones@decorplace.pe&gt;</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <table style="width:100%; max-width:600px; margin:0 auto; font-family: 'Inter', sans-serif; border-collapse: collapse;">
+                    <tr>
+                        <td style="background-color:#1976d2; padding:20px; text-align:center;">
+                            <h1 style="color:#fff; margin:0; font-size:24px;">Hemos Respondido a tu Reclamo</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#f8f9fa; padding:40px;">
+                            <p style="font-size:16px; color:#333; line-height:1.6;">
+                                ¡Hola, <strong><t t-out="object.nombre_cliente"/></strong>!
+                            </p>
+                            <p style="font-size:16px; color:#333; line-height:1.6;">
+                                Te informamos que hemos revisado tu reclamo y te hemos respondido.
+                            </p>
+                            <div style="background-color:#e9ecef; padding:15px; border-left: 4px solid #1976d2; border-radius:8px; margin-top:20px;">
+                                <p style="font-size:16px; color:#555; margin:0;"><t t-out="object.respuesta"/></p>
+                            </div>
+                            <p style="font-size:14px; color:#777; margin:20px 0 0;">
+                                Puedes verificar todos los detalles y el estado final de tu reclamo usando tu código y documento en el siguiente enlace.
+                            </p>
+                            <div style="text-align:center; margin-top:30px;">
+                                <a t-attf-href="/libro_reclamaciones/consulta"
+                                   style="display:inline-block; padding:12px 24px; background-color:#28a745; color:#fff; text-decoration:none; border-radius:4px; font-weight:bold;">
+                                    Consultar estado
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#f1f1f1; padding:20px; text-align:center; font-size:12px; color:#777;">
+                            <p style="margin:0;">Este es un mensaje automático. Por favor, no respondas a este correo.</p>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+    </data>
+</odoo>

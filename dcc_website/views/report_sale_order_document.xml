@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <template id="dcc_report_edit_sale_order" name="Modificacion de reporte PDF Sale order">
+            <xpath expr="//p[span[@t-field='doc.payment_term_id.note']]" position="replace">
+                <p>Tu nuevo texto o elementos aquí.</p>
+            </xpath>
+        </template>
+    </data>
+</odoo>

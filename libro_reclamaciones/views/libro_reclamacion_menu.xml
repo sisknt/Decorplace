@@ -1,0 +1,19 @@
+<odoo>
+  <data>
+    <menuitem id="menu_libro_reclamaciones_root" name="Libro de Reclamaciones" sequence="10"/>
+
+    <record id="action_libro_reclamaciones" model="ir.actions.act_window">
+        <field name="name">Reclamos</field>
+        <field name="res_model">libro.reclamacion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_reclamaciones_config" model="ir.actions.act_window">
+        <field name="name">Configuración de correos</field>
+        <field name="res_model">reclamacion.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_libro_reclamaciones" name="Reclamos" parent="menu_libro_reclamaciones_root" action="action_libro_reclamaciones"/>
+    <menuitem id="menu_reclamaciones_config" name="Configuración" parent="menu_libro_reclamaciones_root" action="action_reclamaciones_config"/>
+  </data>
+</odoo>

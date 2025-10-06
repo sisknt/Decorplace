@@ -1,0 +1,120 @@
+<odoo>
+    <data noupdate="0">
+        <record id="view_libro_reclamacion_tree" model="ir.ui.view">
+            <field name="name">libro.reclamacion.tree</field>
+            <field name="model">libro.reclamacion</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="fecha"/>
+                    <field name="nombre_cliente"/>
+                    <field name="tipo"/>
+                    <field name="responsable"/>
+                    <field name="tratamiento"/>
+                    <field name="estado"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_libro_reclamacion_form" model="ir.ui.view">
+            <field name="name">libro.reclamacion.form</field>
+            <field name="model">libro.reclamacion</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="estado" widget="statusbar" statusbar_visible="pendiente,en_revision,atendido,cancelado"/>
+                        <button name="action_en_revision" string="Iniciar revisión" type="object" class="btn-primary"
+                            invisible="not estado == 'pendiente'"/>
+                        <button name="action_atendido" string="Atender" type="object" class="btn-primary"
+                            invisible="not estado in ['en_revision']"/>
+                        <button name="action_cancelado" string="Cancelar" type="object" class="btn-danger"
+                            invisible="not estado in ['en_revision']"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="fecha"/>
+                                <field name="tratamiento"/>
+                            </group>
+                            <group>
+                                <field name="responsable"/>
+                                <field name="fecha_respuesta"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Datos del Cliente">
+                                <group>
+                                    <field name="nombre_cliente"/>
+                                    <field name="tipo_documento"/>
+                                    <field name="numero_documento"/>
+                                    <field name="telefono"/>
+                                    <field name="email"/>
+                                    <field name="departamento"/>
+                                    <field name="provincia"/>
+                                    <field name="distrito"/>
+                                    <field name="direccion"/>
+                                    <field name="referencia"/>
+                                </group>
+                            </page>
+                            <page string="Información de la Operación">
+                                <group>
+                                    <field name="fecha_compra"/>
+                                    <field name="numero_pedido"/>
+                                    <field name="monto_reclamado"/>
+                                </group>
+                            </page>
+                            <page string="Detalle del Reclamo">
+                                <group>
+                                    <field name="tipo"/>
+                                    <field name="descripcion"/>
+                                    <field name="pedido_consumidor"/>
+                                    <field name="respuesta"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="reclamacion_respuesta_wizard_form" model="ir.ui.view">
+            <field name="name">reclamacion.respuesta.wizard.form</field>
+            <field name="model">reclamacion.respuesta.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Registrar Respuesta del Reclamo">
+                    <sheet>
+                        <group>
+                            <field name="reclamacion_id" readonly="1" invisible="1"/>
+                            <field name="action_type" invisible="1"/>
+                            <field name="respuesta" placeholder="Escribe aquí la respuesta al reclamo que será enviado al cliente..."/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="registrar_respuesta_atendido" invisible="action_type != 'atendido'"
+                            string="Responder y Atender" type="object" class="btn-primary"/>
+                        <button name="registrar_respuesta_cancelado" invisible="action_type != 'cancelado'"
+                            string="Responder y Cancelar" type="object" class="btn-danger"/>
+                        <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <record id="view_reclamacion_asignar_wizard_form" model="ir.ui.view">
+            <field name="name">reclamacion.asignar.wizard.form</field>
+            <field name="model">reclamacion.asignar.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Asignar Responsable del Reclamo">
+                    <group>
+                        <field name="responsable_id" widget="many2one_avatar" />
+                    </group>
+                    <footer>
+                        <button string="Confirmar" type="object" name="action_confirmar_asignacion" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

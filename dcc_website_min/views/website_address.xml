@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+        <template id="website_sale_address_custom" inherit_id="website_sale.address" name="Extensión Dirección - Campos Personalizados">
+            <xpath expr="//select[@id='country_id']" position="replace">
+                <t t-set="peru" t-value="request.env['res.country'].sudo().search([('code','=','PE')], limit=1)" />
+                <input type="text" class="form-control" t-att-value="peru.name" readonly="readonly"/>
+                <input type="hidden" name="country_id" t-att-value="peru.id"/>
+                <small class="text-muted d-block mt-1">Ventas solo en Perú.</small>
+            </xpath>
+            <xpath expr="//div[contains(@t-attf-class, 'div_zip')]/label" position="replace">
+                <label class="d-none"/>
+            </xpath>
+            <!-- 2) Convertir el input ZIP a hidden (ambas ramas) -->
+            <xpath expr="//div[contains(@t-attf-class, 'div_zip')]//input[@name='zip']" position="attributes">
+                <attribute name="type">hidden</attribute>
+                <attribute name="class">d-none</attribute>
+                <attribute name="t-att-value">'zip' in checkout and checkout['zip']</attribute>
+            </xpath>
+        </template>
+        <template id="website_sale_address_hide_zip_fields" inherit_id="website_sale.address_fields" priority="100">
+        <xpath expr="//div[contains(@t-attf-class, 'div_zip')]" position="replace">
+            <input type="hidden" name="zip" t-att-value="'zip' in checkout and checkout['zip']"/>
+        </xpath>
+        </template>
+    </data>
+</odoo>

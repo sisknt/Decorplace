@@ -1,0 +1,7 @@
+<odoo>
+    <data>
+        <template id="website_sale_payment_custom" inherit="website_sale.payment" name="Extensión Payment confirmation - Campos Personalizados">
+            <h2>Title</h2>
+        </template>
+    </data>
+</odoo>

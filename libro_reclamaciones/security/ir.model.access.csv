@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_libro_reclamacion,access_libro_reclamacion,model_libro_reclamacion,,1,1,1,1
+access_reclamacion_config_manager,reclamacion.config:manager,model_reclamacion_config,,1,1,1,1
+access_reclamacion_config_user,reclamacion.config:user,model_reclamacion_config,,1,1,1,1
+
+access_reclamacion_asignar_wizard,reclamacion.asignar.wizard,model_reclamacion_asignar_wizard,,1,1,1,1
+access_reclamacion_responder_wizard,reclamacion.respuesta.wizard,model_reclamacion_respuesta_wizard,,1,1,1,1
